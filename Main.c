@@ -1,6 +1,6 @@
 #include"Header.h"
-#define PIR ((IOPIN0>>12)&1)
-#define TEMP ((IOPIN0>>11)&1)
+#define PIR ((IOPIN0>>30)&1)
+#define FLAME ((IOPIN0>>5)&1)
 
 
 
@@ -28,45 +28,45 @@ lcd_float(temp);
  uart0_tx_string("PIR SENSOR:");
 
 if(PIR)
-        uart0_tx_string("worker detected\n");
+        uart0_tx_string("worker detected\r\n");
 else
-        uart0_tx_string("worker not detected\n");
+        uart0_tx_string("worker not detected\r\n");
 
 uart0_tx_string("flame sensor:");
-if(TEMP)
-        uart0_tx_string("no fire\n");
+if(FLAME)
+        uart0_tx_string("no fire\r\n");
 else
-        uart0_tx_string("fire detected\n");
+        uart0_tx_string("fire detected\r\n");
 
 uart0_tx_string("MACHINE STATUS:");
-if(PIR &&(TEMP==0))
+if(PIR &&(FLAME==0))
 {
-        uart0_tx_string("not safe\n");
+        uart0_tx_string("not safe\r\n");
         lcd_cmd(0xc0);
         lcd_string("status:not safe");
 }
 else
 {
-        uart0_tx_string("safe\n");
+        uart0_tx_string("safe\r\n");
         lcd_cmd(0xc0);
         lcd_string("status:safe");
 }
 
 uart0_tx_string("LED STATUS:");
-if(PIR && (TEMP==0))
+if(PIR && (FLAME==0))
 {
         IOCLR0=1<<19;
-        uart0_tx_string("RED LED ON\n");
+        uart0_tx_string("RED LED ON\r\n");
 }
-else if((PIR==0)&&(TEMP==0))
+else if((PIR==0)&&(FLAME==0))
 {
         IOCLR0=1<<18;
-        uart0_tx_string("YELLOW LED ON\n");
+        uart0_tx_string("YELLOW LED ON\r\n");
 }
 else
 {
         IOCLR0=1<<17;
-        uart0_tx_string("GREEN LED ON\n");
+        uart0_tx_string("GREEN LED ON\r\n");
 }
 delay_sec(1);
 }
