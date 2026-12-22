@@ -32,8 +32,8 @@ Sensor readings are acquired and processed by the microcontroller. Based on the 
 | Device | LPC2129 Pin |
 |---|---|
 | LM35 | P0.28 / AD0.1 |
-| PIR Sensor | P0.12 |
-| Flame Sensor | P0.11 |
+| PIR Sensor | P0.30 |
+| Flame Sensor | P0.5 |
 | Green LED | P0.17 |
 | Yellow LED | P0.18 |
 | Red LED | P0.19 |
